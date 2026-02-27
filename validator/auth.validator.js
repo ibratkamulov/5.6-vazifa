@@ -10,10 +10,10 @@ const registerValidation = Joi.object({
     .max(50)
     .required()
     .messages({
-      'string.min': 'Ism kamida 2 ta belgi bo\'lishi kerak',
+      'string.min': 'Ism kamida 2 ta belgi bolishi kerak',
       'string.max': 'Ism 50 ta belgidan oshmasligi kerak',
       'any.required': 'Ism majburiy',
-      'string.empty': 'Ism bo\'sh bo\'lishi mumkin emas',
+      'string.empty': 'Ism bosh bolishi mumkin emas',
     }),
 
   email: Joi.string()
@@ -21,9 +21,9 @@ const registerValidation = Joi.object({
     .lowercase()
     .required()
     .messages({
-      'string.email': 'Email noto\'g\'ri formatda',
+      'string.email': 'Email notogri formatda',
       'any.required': 'Email majburiy',
-      'string.empty': 'Email bo\'sh bo\'lishi mumkin emas',
+      'string.empty': 'Email bosh bolishi mumkin emas',
     }),
 
   password: Joi.string()
@@ -32,9 +32,9 @@ const registerValidation = Joi.object({
     .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
     .required()
     .messages({
-      'string.min': 'Parol kamida 6 ta belgi bo\'lishi kerak',
+      'string.min': 'Parol kamida 6 ta belgi bolishi kerak',
       'string.max': 'Parol 30 ta belgidan oshmasligi kerak',
-      'string.pattern.base': 'Parol katta harf, kichik harf va raqam o\'z ichiga olishi kerak',
+      'string.pattern.base': 'Parol katta harf, kichik harf va raqam oz ichiga olishi kerak',
       'any.required': 'Parol majburiy',
     }),
 

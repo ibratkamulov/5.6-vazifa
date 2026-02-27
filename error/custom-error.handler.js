@@ -1,12 +1,25 @@
-class CustomError extends Error {
+class CustomErrorhandler extends Error {
   constructor(message, statusCode) {
     super(message);
     this.statusCode = statusCode;
-    this.status = statusCode >= 400 && statusCode < 500 ? 'fail' : 'error';
     this.isOperational = true;
+  }
 
-    Error.captureStackTrace(this, this.constructor);
+  static BadRequest(message) {
+    return new CustomErrorhandler(message, 400);
+  }
+
+  static Unauthorized(message) {
+    return new CustomErrorhandler(message, 401);
+  }
+
+  static NotFound(message) {
+    return new CustomErrorhandler(message, 404);
+  }
+
+  static InternalServerError(message) {
+    return new CustomErrorhandler(message, 500);
   }
 }
 
-module.exports = CustomError;
+module.exports = CustomErrorhandler;

@@ -2,22 +2,41 @@ const CustomErrorhandler = require('../error/custom-error.handler');
 const AuthSchema = require('../schema/auth.schema');
 const sendMessage = require('../utils/send-email');
 const bcrypt = require('bcryptjs');
+const { registerValidation } =
+require('../validator/auth.validator');
 
 const register = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
- {
-  throw CustomErrorhandler.BadRequest('Barcha maydonlar to\'ldirilishi shart');
-}
-   const foundedUser = await AuthSchema.findOne({ email });
-    if (foundedUser) {
-      throw CustomErrorhandler.BadRequest('Bu email allaqachon royxatdan otgan');
+
+    // ✅ JOI VALIDATION
+    const { error } =
+      registerValidation.validate(req.body);
+
+    if (error) {
+      throw CustomErrorhandler.BadRequest(
+        error.details[0].message
+      );
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const { name, email, password } = req.body;
 
-    const code = Array.from({ length: 6 }, () => Math.floor(Math.random() * 10)).join('');
-    
+    const foundedUser =
+      await AuthSchema.findOne({ email });
+
+    if (foundedUser) {
+      throw CustomErrorhandler.BadRequest(
+        'Bu email allaqachon royxatdan otgan'
+      );
+    }
+
+    const hashedPassword =
+      await bcrypt.hash(password, 12);
+
+    const code = Array.from(
+      { length: 6 },
+      () => Math.floor(Math.random() * 10)
+    ).join('');
+
     await sendMessage(name, code, email);
 
     await AuthSchema.create({
@@ -28,11 +47,15 @@ const register = async (req, res, next) => {
       otptime: new Date(Date.now() + 120000)
     });
 
-    res.status(200).json({message: "Ro'yxatdan o'tish muvaffaqiyatli amalga oshirildi. Iltimos, emailingizni tekshiring."});  
-  } catch (error) {    
+    res.status(200).json({
+      message:
+        "Ro'yxatdan o'tish muvaffaqiyatli amalga oshirildi. Iltimos, emailingizni tekshiring."
+    });
+
+  } catch (error) {
     next(error);
   }
-}
+};
 
 const verify = async (req, res, next) => {
   try {

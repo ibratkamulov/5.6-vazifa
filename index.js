@@ -20,8 +20,7 @@ app.use(CookieParser());
 // Routers
 app.use(authorRouter);
 app.use(bookRouter);
-app.use(authRouter)
-
+app.use('/auth', authRouter);
 app.use(errorMiddleware);
 
 app.listen(PORT, () => {
